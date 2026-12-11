@@ -25,8 +25,10 @@ body {
 }
 
 /* PARTEA STÂNGĂ - ECRANUL */
+/* PARTEA STÂNGĂ - ECRANUL */
 .screen-section {
     flex: 1;
+    min-width: 0; /* Previne dilatarea peste consolă */
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -35,6 +37,7 @@ body {
     background: #0a0a0c;
     position: relative;
 }
+
 
 .monitor {
     width: 100%;
@@ -187,8 +190,11 @@ progress::-webkit-progress-value {
 }
 
 /* PARTEA DREAPTĂ - CONSOLA */
+/* PARTEA DREAPTĂ - CONSOLA */
 .console-section {
     width: 380px;
+    min-width: 380px;
+    flex-shrink: 0; /* Împiedică ecranul să înghită consola */
     background-color: var(--panel-bg);
     border-left: 2px solid var(--border);
     display: flex;
@@ -197,6 +203,7 @@ progress::-webkit-progress-value {
     gap: 15px;
     overflow-y: auto;
 }
+
 
 .console-header {
     display: flex;
