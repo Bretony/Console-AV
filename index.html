@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consolă Audio-Video</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#121214">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PARTEA STÂNGĂ: ECRANUL -->
+    <div class="screen-section">
+        <div class="monitor" id="monitor">
+                    <div class="monitor" id="monitor">
+            <button type="button" class="btn-fullscreen" id="btnFullscreen" title="Fullscreen">⛶</button>
+            <div class="placeholder-text" id="placeholder">
+
+            <div class="placeholder-text" id="placeholder">
+                Alege o melodie (sau o pistă blank) și poze/clipuri în consolă,<br>apoi apasă <strong>PLAY</strong>.
+            </div>
+            
+            <img id="screenImg" alt="Vizualizare Poză">
+            <video id="screenVideo" playsinline muted></video>
+
+            <!-- ZONA DE COMENTARIU (DOAR PE POZE, VIZIBILĂ LA HOVER / TAP) -->
+            <div class="comment-zone" id="commentZone">
+                <span class="comment-badge">💬...</span>
+                <div class="comment-box" id="commentBox"></div>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="time-display">
+                <span id="currentTime">00:00</span>
+                <span id="totalTime">00:00</span>
+            </div>
+            <progress id="progressBar" value="0" max="100"></progress>
+        </div>
+    </div>
+
+    <!-- PARTEA DREAPTĂ: CONSOLA -->
+    <div class="console-section">
+        <div class="console-header">
+            <h2>Consolă AV</h2>
+            <button class="btn-reset" id="btnReset">RESET</button>
+        </div>
+
+                   <div class="control-group">
+            <label>1. Melodie / Acoustic Guitar</label>
+            <div class="file-display-wrapper">
+                <input type="file" id="audioInput" accept="audio/*">
+                <div class="selected-track-name" id="selectedTrackName"></div>
+            </div>
+            
+            <div class="blank-tracks">
+                <button type="button" class="btn-blank" data-file="melodii/blank1.mp3" data-title="🎸 Acoustic 1">Acoustic 1</button>
+                <button type="button" class="btn-blank" data-file="melodii/blank2.mp3" data-title="🎸 Acoustic 2">Acoustic 2</button>
+                <button type="button" class="btn-blank" data-file="melodii/blank3.mp3" data-title="🎸 Acoustic 3">Acoustic 3</button>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <label for="mediaInput">2. Poze / Clipuri (Max 15)</label>
+            <input type="file" id="mediaInput" accept="image/*,video/*" multiple>
+        </div>
+
+        <div class="stats-bar">
+            <span id="itemCount">Elemente: 0/15</span>
+            <span id="autoPhotoTime">Timp/Poză: 0s</span>
+        </div>
+
+        <div class="transport-controls">
+            <button class="btn-transport btn-play" id="btnPlay">▶ PLAY</button>
+            <button class="btn-transport btn-stop" id="btnStop">■ STOP</button>
+        </div>
+
+        <!-- BUTON SUNET CLIPURI (ON / OFF) -->
+        <button type="button" class="btn-video-audio" id="btnVideoAudio">🔇 Sunet Clipuri: OFF</button>
+
+        <div class="control-group" style="flex: 1; display: flex; flex-direction: column;">
+            <label>3. Ordine Timeline</label>
+            <div class="playlist-container" id="playlistContainer"></div>
+        </div>
+    </div>
+
+    <audio id="audioPlayer"></audio>
+    
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+    </script>
+</body>
+</html>
